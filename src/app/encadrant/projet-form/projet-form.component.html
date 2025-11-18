@@ -1,0 +1,30 @@
+<app-nav-encadrant></app-nav-encadrant>
+
+<div class="form-container">
+  <h2>Ajouter un Projet</h2>
+  <form (ngSubmit)="onSubmit()">
+    <label for="titre">Titre</label>
+    <input type="text" id="titre" [(ngModel)]="projet.titre" name="titre" required />
+
+    <label for="description">Description</label>
+    <textarea id="description" [(ngModel)]="projet.description" name="description" required></textarea>
+
+    <label for="type">Type</label>
+    <select id="type" [(ngModel)]="projet.type" name="type" required>
+      <option value="PFE">PFE</option>
+      <option value="PFA">PFA</option>
+        <option value="PFA">stage d'été
+        </option>
+    </select>
+
+
+    <label for="technologie">Technologie</label>
+    <input type="text" id="technologie" [(ngModel)]="projet.technologie" name="technologie" />
+
+
+
+
+
+    <button type="submit">Envoyer</button>
+  </form>
+</div>

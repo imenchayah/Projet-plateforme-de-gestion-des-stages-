@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router } from '@angular/router'; // ✅ IMPORT CORRECT
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../../navbar/navbar.component';
+import { AbstractControl } from '@angular/forms';
 
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -19,7 +21,8 @@ export class CompleterProfilComponent {
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    private router: Router
+    private router: Router // ✅ injection correcte
+
   ) {
     this.profilForm = this.fb.group({
       nom: ['', Validators.required],
@@ -30,11 +33,49 @@ export class CompleterProfilComponent {
       experience: [''],
       competences: [''],
       formation: [''],
-      domaine: [''],
+      domaineRecherche: [''],
       email: ['', [Validators.required, Validators.email]],
-      image: ['']
-    });
+      image: [''],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    confirmPassword: ['', Validators.required]
+  }, { validators: this.passwordMatchValidator });
+}
+stages: any[] = [];
+  selectedProjet = 'Tous';
+  form!: FormGroup;
+
+  showDropdown = false;
+  showSignupOptions = false;
+
+
+
+
+  goToSignup() {
+    this.router.navigate(['/signup']);
   }
+
+  getStages() {
+    if (this.selectedProjet === 'Tous') return this.stages;
+    return this.stages.filter(s => s.type === this.selectedProjet);
+  }
+passwordMatchValidator(group: AbstractControl) {
+  const password = group.get('password')?.value;
+  const confirm = group.get('confirmPassword')?.value;
+  return password === confirm ? null : { passwordMismatch: true };
+}
+imagePreview: string | ArrayBuffer | null = null;
+
+onImageSelected(event: Event): void {
+  const file = (event.target as HTMLInputElement).files?.[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.imagePreview = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
 
   onFileSelected(event: any) {
     const file = event.target.files[0];
@@ -42,43 +83,66 @@ export class CompleterProfilComponent {
       const reader = new FileReader();
       reader.onload = () => {
         this.avatarPreview = reader.result;
-        this.profilForm.patchValue({ image: reader.result }); // base64
+        this.profilForm.patchValue({ image: reader.result });
       };
       reader.readAsDataURL(file);
     }
   }
 
-  onSubmit() {
-    if (this.profilForm.invalid) {
-      alert('❌ Veuillez remplir tous les champs obligatoires correctement.');
-      this.profilForm.markAllAsTouched();
-      return;
+ onSubmit() {
+  if (this.profilForm.valid) {
+    const formValue = this.profilForm.value;
+
+    const formData = new FormData();
+    formData.append('nom', formValue.nom);
+    formData.append('prenom', formValue.prenom);
+    formData.append('telephone', formValue.telephone);
+    formData.append('niveau', formValue.niveau);
+    formData.append('adresse', formValue.adresse || '');
+    formData.append('experience', formValue.experience || '');
+    formData.append('competences', formValue.competences || '');
+    formData.append('formation', formValue.formation || '');
+    formData.append('domaineRecherche', formValue.domaineRecherche || '');
+    formData.append('email', formValue.email);
+    formData.append('password', formValue.password);
+    formData.append('role', 'candidat');
+
+    const imageFile = (document.getElementById('image') as HTMLInputElement)?.files?.[0];
+    if (imageFile) {
+      formData.append('image', imageFile);
     }
 
-    const formData = this.profilForm.value;
-    const userId = localStorage.getItem('userId');
-
-    if (!userId) {
-      alert("⚠️ Utilisateur non identifié. Veuillez vous reconnecter.");
-      return;
-    }
-
-    console.log("🟢 userId:", userId);
-    console.log("📦 Données envoyées:", formData);
-
-    this.http.post(`http://localhost:3001/api/completer-profil/${userId}`, formData).subscribe({
-      next: res => {
-        alert('✅ Profil enregistré avec succès.');
-        this.router.navigate(['/profile']);
+    this.http.post('http://localhost:3001/api/register', formData).subscribe({
+      next: (res: any) => {
+        Swal.fire({
+          title: 'Succès 🎉',
+          text: res.message || 'Inscription réussie !',
+          icon: 'success',
+          confirmButtonText: 'OK',
+          confirmButtonColor: '#4CAF50'
+        }).then(() => {
+          if (res.message === 'Utilisateur enregistré avec succès') {
+            this.router.navigate(['/login']);
+          }
+        });
       },
-      error: err => {
-        console.error('🛑 Erreur complète:', err);
-        if (err.status === 400 && err.error?.message) {
-          alert(`Erreur : ${err.error.message}`);
-        } else {
-          alert('❌ Erreur lors de la sauvegarde du profil.');
-        }
+      error: (err) => {
+        Swal.fire({
+          title: 'Erreur',
+          text: err.error.message || 'Erreur lors de l\'inscription',
+          icon: 'error',
+          confirmButtonText: 'Fermer',
+          confirmButtonColor: '#d33'
+        });
       }
     });
-  }
+  } else {
+    Swal.fire({
+      title: 'Formulaire invalide',
+      text: 'Veuillez remplir tous les champs correctement.',
+      icon: 'warning',
+      confirmButtonText: 'OK'
+    });
+  }
+}
 }

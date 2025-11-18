@@ -1,7 +1,11 @@
 <app-navbar></app-navbar>
-
+<router-outlet></router-outlet>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
 <div class="profile-page">
-  <!-- Sidebar -->
+    <!-- Sidebar -->
   <div class="dashboard-sidebar">
     <div class="profile-photo-container">
       <div class="profile-photo">
@@ -13,18 +17,11 @@
     </div>
 
     <div class="dashboard-menu">
-      <button class="menu-item active">
-        <i class="fas fa-user"></i>&nbsp; Mon Profil
-      </button>
-      <button class="menu-item">
-        <i class="fas fa-list"></i>&nbsp; Liste des projets postulés
-      </button>
-      <button class="menu-item">
-        <i class="fas fa-list"></i>&nbsp; Liste des projets proposés
-      </button>
+      <button class="menu-item active"><i class="fas fa-user"></i>&nbsp; Mon Profil</button>
+      <button class="menu-item"><i class="fas fa-list"></i>&nbsp; Liste des projets postulés</button>
+      <button class="menu-item"><i class="fas fa-list"></i>&nbsp; Liste des projets proposés</button>
     </div>
   </div>
-
   <div class="container">
     <form
       [formGroup]="sujetForm"

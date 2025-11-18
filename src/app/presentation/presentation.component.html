@@ -1,0 +1,123 @@
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <img src="assets/logo.png" alt="Logo" class="logo-img" />
+    <div class="logo-text">Plateforme Stages</div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/">Accueil</a></li>
+    <li><a routerLink="/contact">Contact</a></li>
+    <li><a routerLink="/presentation">Présentation</a></li>
+  </ul>
+
+  <div class="navbar-right">
+    <img src="assets/avatar.png" alt="avatar" class="avatar-img" />
+    <div class="account-dropdown" (mouseenter)="showDropdown = true" (mouseleave)="showDropdown = false">
+      <button class="account-btn">Mon compte ▾</button>
+      <div class="dropdown-menu" *ngIf="showDropdown">
+        <div class="signup-dropdown" (mouseenter)="showSignupOptions = true" (mouseleave)="showSignupOptions = false">
+          <button class="signup-btn">
+            <i class="fas fa-user-plus"></i> S'inscrire
+            <i class="fas fa-chevron-right arrow-icon"></i>
+          </button>
+          <div class="signup-options" *ngIf="showSignupOptions">
+            <a routerLink="/completer-profil">En tant que candidat</a>
+            <a routerLink="/encadrant">En tant qu'encadrant</a>
+          </div>
+        </div>
+
+        <a routerLink="/login" class="login-link">
+          <i class="fas fa-sign-in-alt"></i> Se connecter
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="presentation-container">
+  <div class="images-section animate-on-scroll" #animateOnScroll>
+    <img src="assets/img1.jpg" alt="Puzzle image 1" class="puzzle-image img1" />
+    <img src="assets/img3.jpg" alt="Puzzle image 2" class="puzzle-image img2" />
+    <img src="assets/img2.jpg" alt="Puzzle image 3" class="puzzle-image img3" />
+  </div>
+
+  <div class="text-section animate-on-scroll" #animateOnScroll>
+    <h2>Présentation</h2>
+    <p>
+      Bienvenue sur notre plateforme ! Nous sommes ravis de vous présenter notre travail, nos idées et notre mission à travers cette application moderne et intuitive.
+    </p>
+  </div>
+
+  <div class="what-we-do-container animate-on-scroll" #animateOnScroll>
+    <div class="what-we-do-text">
+      <h2>Ce que nous faisons</h2>
+      <p>Nous facilitons la mise en relation entre étudiants et entreprises pour leurs stages. Notre plateforme permet aux étudiants de trouver des offres de stage adaptées à leur profil et à leurs ambitions, tout en offrant aux entreprises un accès simplifié à des talents motivés et qualifiés. Nous accompagnons chaque étape du processus de stage pour assurer une expérience fluide et réussie pour tous.</p>
+    </div>
+    <div class="what-we-do-image">
+      <img src="assets/img3.jpg" alt="Illustration de nos activités" />
+    </div>
+  </div>
+
+  <div class="why-choose-container animate-on-scroll" #animateOnScroll>
+    <h2 class="why-title">Pourquoi nous choisir ?</h2>
+    <p class="why-desc">
+      Polytechnique Monastir est l'une des universités privées les plus compétentes et prestigieuses en Tunisie.
+    </p>
+    <div class="why-icons">
+      <div class="why-item">
+        <img src="assets/bb.jpg" alt="Icône équipe professionnelle" />
+        <span>Équipe professionnelle</span>
+      </div>
+      <div class="why-item">
+        <img src="assets/aa.jpg" alt="Icône partenaires" />
+        <span>Partenaires</span>
+      </div>
+      <div class="why-item">
+        <img src="assets/cc.jpg" alt="Icône collaborateurs" />
+        <span>Nos Collaborateurs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="partners-section animate-on-scroll" #animateOnScroll>
+    <h2>Partenaires</h2>
+    <div class="carousel" #partnersCarousel>
+      <img src="assets/tt.jpg" alt="Partenaire 1" />
+      <img src="assets/ss.jpg" alt="Partenaire 2" />
+      <img src="assets/zz.jpg" alt="Partenaire 3" />
+    </div>
+  </div>
+
+  <div class="collaborators-section animate-on-scroll" #animateOnScroll>
+    <h2>Nos Collaborateurs</h2>
+    <div class="carousel" #collaboratorsCarousel>
+      <img src="assets/tc.jpg" alt="Collaborateur 1" />
+      <img src="assets/mm.jpg" alt="Collaborateur 2" />
+      <img src="assets/dd.jpg" alt="Collaborateur 3" />
+    </div>
+  </div>
+
+  <section class="testimonials-section animate-on-scroll" #animateOnScroll>
+    <h2>Avis des étudiants</h2>
+    <div class="testimonials-container">
+      <div class="testimonial-card">
+        <img src="assets/rr.jpg" alt="Portrait Sarah Ben Ali" />
+        <h3>Sarah Ben Ali</h3>
+        <p>« Ce cours a transformé ma façon d’aborder le design, je recommande vivement ! »</p>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="assets/yy.jpg" alt="Portrait Mohamed Khlifa" />
+        <h3>Mohamed Khlifa</h3>
+        <p>« Une expérience enrichissante, les professeurs sont très disponibles. »</p>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="assets/hh.jpg" alt="Portrait Fatma Mansour" />
+        <h3>Fatma Mansour</h3>
+        <p>« J’ai beaucoup appris et je me sens prêt pour mon PFE grâce à cette formation. »</p>
+      </div>
+    </div>
+  </section>
+</div>

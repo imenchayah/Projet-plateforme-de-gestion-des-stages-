@@ -1,64 +1,80 @@
-<section class="background-radial-gradient overflow-hidden">
-  <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+<section class="background-radial-gradient overflow-hidden position-relative">
+  <div class="background-image-blur"></div> <!-- image floue en fond -->
+
+  <div class="container px-4 py-5 px-md-5 my-5">
     <div class="row gx-lg-5 align-items-center mb-5">
 
-      <!-- Colonne gauche avec le texte -->
-      <div class="col-lg-6 mb-5 mb-lg-0" style="z-index: 10">
-        <h1 class="my-5 display-5 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
-          La meilleure solution <br />
-          <span style="color: hsl(218, 81%, 75%)">pour votre gestion des stages</span>
-        </h1>
-        <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
-          La plateforme de gestion des stages facilite la gestion efficace du processus de stages pour les étudiants, enseignants et administrateurs.
-        </p>
-      </div>
+      <!-- Colonne gauche : cachée si tu veux tout à droite -->
+      <!-- Si tu veux la garder visible, enlève la classe "d-none" -->
+     <div class="col-lg-6 mb-5 mb-lg-0" style="z-index: 10">
+  <h1 class="my-5 display-5 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
+    La meilleure solution <br />
+    <span style="color: hsl(218, 81%, 75%)">pour votre gestion des stages</span>
+  </h1>
+  <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+    La plateforme de gestion des stages facilite la gestion efficace du processus de stages pour les étudiants, enseignants et administrateurs.
+  </p>
+</div>
 
-      <!-- Colonne droite avec le formulaire -->
-      <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+      <!-- Colonne droite -->
+      <div class="col-lg-6 mb-5 mb-lg-0 position-relative" style="z-index: 20;">
         <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
         <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
 
         <div class="card bg-glass">
           <div class="card-body px-4 py-5 px-md-5">
-
             <div class="text-center mb-4">
-              <h3 class="fw-normal pb-2" style="letter-spacing: 1px;">Connexion</h3>
+              <h3 class="fw-normal pb-2">Connexion</h3>
             </div>
 
             <form (ngSubmit)="onSubmit()">
               <!-- Email -->
-              <div class="form-outline mb-4 text-start">
+              <div class="form-outline mb-4 position-relative">
                 <label class="form-label text-muted">Email</label>
-                <input
-                  type="email"
-                  class="form-control"
-                  [(ngModel)]="email"
-                  name="email"
-                  required
-                />
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  <input
+                    type="email"
+                    class="form-control"
+                    [(ngModel)]="email"
+                    name="email"
+                    required
+                  />
+                </div>
               </div>
 
               <!-- Mot de passe -->
-              <div class="form-outline mb-4 text-start">
+              <div class="form-outline mb-3 position-relative">
                 <label class="form-label text-muted">Mot de passe</label>
-                <input
-                  type="password"
-                  class="form-control"
-                  [(ngModel)]="password"
-                  name="password"
-                  required
-                />
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control"
+                    [(ngModel)]="password"
+                    name="password"
+                    required
+                  />
+                  <span class="input-group-text" (click)="togglePasswordVisibility()" style="cursor: pointer;">
+                    <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                  </span>
+                </div>
               </div>
 
-              <!-- Message d'erreur -->
-              <div *ngIf="errorMessage" class="text-danger text-sm mb-3">
+              <!-- Lien mot de passe oublié -->
+              <div class="mb-3 text-end">
+                <a href="#" class="text-primary" style="text-decoration: none;">Mot de passe oublié ?</a>
+              </div>
+
+              <!-- Erreur -->
+              <div *ngIf="errorMessage" class="text-danger mb-3">
                 {{ errorMessage }}
               </div>
 
               <!-- Bouton -->
               <button
                 type="submit"
-                class="btn btn-primary btn-block mb-4"
+                class="btn btn-primary btn-block mb-4 w-100"
                 [disabled]="isLoading"
               >
                 Se connecter

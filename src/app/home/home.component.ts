@@ -15,13 +15,15 @@ import { ProjectService } from '../services/project.service';
     RouterModule
   ],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
-  providers: [] // Pas besoin ici de ProjectService si providedIn: 'root'
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
   stages: any[] = [];
   selectedProjet = 'Tous';
   form!: FormGroup;
+
+  showDropdown = false;
+  showSignupOptions = false;
 
   constructor(
     private fb: FormBuilder,
@@ -44,7 +46,7 @@ export class HomeComponent implements OnInit {
   }
 
   goToSignup() {
-    this.router.navigate(['/signup']);
+    this.router.navigate(['/login']);
   }
 
   getStages() {

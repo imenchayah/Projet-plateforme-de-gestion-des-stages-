@@ -19,12 +19,62 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
   position: sticky;
   top: 0;
   z-index: 1000;
+}
+
+/* Bouton "S'inscrire" principal */
+.signup-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 1rem;            /* Augmenter la taille */
+  font-weight: 600;
+  padding: 10px 16px;
+  background-color: #fdfdfd;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.signup-btn:hover {
+  background-color: #023e9e;
+}
+
+/* Sous-options d'inscription */
+.signup-options a {
+  padding: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #025afd;
+  transition: all 0.2s ease;
+}
+
+.signup-options a:hover {
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+/* Lien "Se connecter" */
+.login-link {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;            /* Augmenter la taille */
+  font-weight: 600;
+  padding: 10px 16px;
+  color: #025afd;
+  transition: all 0.3s ease;
+}
+
+.login-link:hover {
+  background-color: #f0f0f0;
+  border-radius: 8px;
 }
 
 .logo {
@@ -32,6 +82,16 @@ body {
   font-weight: bold;
   color: #025afd;
 }
+.logo-text {
+  font-size: 1.2rem;           /* Taille de police un peu plus grande */
+  font-weight: 550;            /* Gras */
+  color: #2f2b84;              /* Couleur bleue */
+  font-family: 'Poppins', sans-serif;  /* Même police que le reste */
+  letter-spacing: 1px;         /* Espacement des lettres pour aérer */
+  cursor: default;             /* Curseur normal (pas de clic) */
+  user-select: none;           /* Empêche la sélection du texte */
+}
+
 
 .nav-links {
   list-style: none;
@@ -49,8 +109,24 @@ body {
   transition: color 0.3s;
 }
 
+.sub-links {
+  list-style: none;
+  padding-left: 20px;
+}
+
+.sub-links li a {
+  display: block;
+  font-size: 0.9em;
+  color: #555;
+  text-decoration: none;
+}
+
+.sub-links li a:hover {
+  text-decoration: underline;
+}
+
 .nav-links li a:hover {
-  color: #025afd;
+  color: #ededed;
 }
 
 .navbar-left,
@@ -127,8 +203,8 @@ body {
 }
 
 .logo-img {
-  width: 80px;
-  height: 80px;
+  width: 65px;
+  height: 50px;
 }
 
 /* Hero Section */
@@ -294,6 +370,28 @@ a i {
     align-items: center;
   }
 
+/* Nouvelle partie pour gestion des sous-menus */
+.signup-options {
+  display: none;
+  flex-direction: column;
+  background-color: #f9f9f9;
+  padding: 0.5rem 1rem;
+}
+
+.signup-options a {
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.signup-options a:hover {
+  color: #025afd;
+}
+
+/* Quand le parent est actif */
+.signup-dropdown.show .signup-options {
+  display: flex;
+}
 
 
 

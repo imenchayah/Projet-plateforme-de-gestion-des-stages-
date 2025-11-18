@@ -4,7 +4,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: linear-gradient(90deg, #3e22f5, #025afd);
+  background: linear-gradient(90deg, #71a6c9, #4d99cc);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   position: sticky;
@@ -52,8 +52,8 @@
 
 .nav-links li a:hover,
 .nav-links li a.active {
-  color: #ffdb4d;
-  border-bottom: 2px solid #ffdb4d;
+  color: #000000;
+  border-bottom: 2px solid #000000;
 }
 
 /* Parties gauche/droite */
@@ -73,7 +73,7 @@
   height: 45px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #ffdb4d;
+  border: 2px solid #000000;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -92,10 +92,13 @@
   border: none;
   font-weight: 600;
   cursor: pointer;
-  color: #ffdb4d;
+  color: #000000;
   font-size: 1rem;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .account-btn:hover {
@@ -103,7 +106,6 @@
 }
 
 .dropdown-menu {
-  display: none;
   position: absolute;
   right: 0;
   top: 110%;
@@ -134,10 +136,6 @@
   background-color: #f9f9f9;
 }
 
-.account-dropdown:hover .dropdown-menu {
-  display: block;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .nav-links {
@@ -156,5 +154,11 @@
 
   .logo-text {
     font-size: 1.3rem;
+  }
+
+  .dropdown-menu {
+    position: static;
+    margin-top: 1rem;
+    width: 100%;
   }
 }

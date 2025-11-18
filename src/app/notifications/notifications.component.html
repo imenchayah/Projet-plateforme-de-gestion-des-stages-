@@ -1,0 +1,36 @@
+<app-nav-encadrant></app-nav-encadrant>
+
+<div class="postulation-container">
+  <h2 class="title">Liste des Postulations</h2>
+
+  <div *ngIf="notifications.length === 0" class="no-postulations">
+    Aucune postulation trouvée.
+  </div>
+
+  <div *ngFor="let notification of notifications" class="card">
+    <div class="card-header">
+      <h3>{{ notification.candidatId?.nom }} {{ notification.candidatId?.prenom }}</h3>
+      <span class="date">{{ notification.createdAt | date:'short' }}</span>
+    </div>
+
+    <div class="card-body">
+      <p><strong>Email :</strong> {{ notification.candidatId?.email }}</p>
+
+      <!-- Décommenter si les champs existent -->
+      <!-- <p><strong>Téléphone :</strong> {{ notification.candidatId?.telephone }}</p> -->
+      <!-- <p><strong>Domaine :</strong> {{ notification.candidatId?.domaine }}</p> -->
+
+      <div *ngIf="notification.projetId">
+        <p><strong>Projet :</strong> {{ notification.projetId.titre || 'Titre non défini' }}</p>
+      </div>
+
+      <p><strong>CV :</strong> {{ notification.cv }}</p>
+      <button class="btn-cv" (click)="ouvrirCv(notification.cv)">Voir CV</button>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn accept" (click)="accepter(notification)">✅ Accepter</button>
+      <button class="btn refuse" (click)="refuser(notification)">❌ Refuser</button>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { NavbarComponent } from '../../navbar/navbar.component';
 import { trigger, transition, style, animate, state } from '@angular/animations';
+import { RouterModule } from '@angular/router';
+import { HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-proposer-sujet',
@@ -12,7 +14,8 @@ import { trigger, transition, style, animate, state } from '@angular/animations'
     CommonModule,
     ReactiveFormsModule,
     HttpClientModule,
-    NavbarComponent
+    NavbarComponent,
+    RouterModule
   ],
   templateUrl: './proposer-sujet.component.html',
   styleUrls: ['./proposer-sujet.component.css'],
@@ -75,35 +78,37 @@ export class ProposerSujetComponent implements OnInit {
     return this.sujetForm.controls;
   }
 
-  onSubmit() {
-    console.log('encadrantId:', this.f['encadrantId'].value);
-
-    if (this.sujetForm.invalid) {
+ onSubmit() {
+  if (this.sujetForm.invalid || !this.selectedFile) {
+    if (!this.selectedFile) {
+      alert('Veuillez sélectionner un fichier CV.');
+    } else {
       this.sujetForm.markAllAsTouched();
-      return;
     }
+    return;
+  }
 
-    const formData = new FormData();
-    formData.append('titre', this.f['titre'].value);
-    formData.append('description', this.f['description'].value);
-    formData.append('technologie', this.f['technologie'].value);
-    formData.append('entreprise', this.f['entreprise'].value);
-    formData.append('emailEntreprise', this.f['emailEntreprise'].value);
-    formData.append('encadrantId', this.f['encadrantId'].value);
+  const formData = new FormData();
+  formData.append('titre', this.f['titre'].value);
+  formData.append('description', this.f['description'].value);
+  formData.append('technologie', this.f['technologie'].value);
+  formData.append('entreprise', this.f['entreprise'].value);
+  formData.append('emailEntreprise', this.f['emailEntreprise'].value);
+  formData.append('encadrantId', this.f['encadrantId'].value);
+  formData.append('cv', this.selectedFile);
 
-    if (this.selectedFile) {
-      formData.append('cv', this.selectedFile);
+  const token = localStorage.getItem('token');
+  let headers = new HttpHeaders();
+  if (token) {
+    headers = headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  this.http.post('http://localhost:3001/api/proposer', formData, { headers }).subscribe({
+    next: () => alert('Sujet proposé avec succès !'),
+    error: (err) => {
+      console.error('Erreur:', err);
+      alert('Erreur lors de l\'envoi du sujet : ' + (err.error?.message || err.message || JSON.stringify(err)));
     }
-
-   this.http.post('http://localhost:3001/api/proposer', formData).subscribe({
-  next: () => alert('Sujet proposé avec succès !'),
-  error: (err) => {
-    console.error('Erreur:', err);
-    alert('Erreur lors de l\'envoi du sujet : ' + (err.error?.message || err.message || JSON.stringify(err)));
-  }
-});
-
-
-
-  }
+  });
+}
 }

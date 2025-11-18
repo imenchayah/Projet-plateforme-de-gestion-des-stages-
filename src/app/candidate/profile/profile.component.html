@@ -5,7 +5,8 @@
   <div class="dashboard-sidebar">
     <div class="profile-photo-container">
       <div class="profile-photo">
-        <img src="assets/user.jpg" alt="Photo de profil" />
+        <img [src]="getImageUrl(profile.image)" alt="Photo de profil" />
+
       </div>
       <button class="edit-photo-btn">
         <i class="fas fa-camera"></i> Modifier la photo

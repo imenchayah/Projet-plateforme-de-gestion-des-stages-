@@ -64,30 +64,36 @@ fermerModal(): void {
 }
 
 envoyerCandidature(): void {
+  // ✅ Vérifie si le CV est bien sélectionné
   if (!this.candidature.cv) {
     alert('Veuillez ajouter votre CV au format PDF.');
     return;
   }
 
+  // ✅ Vérifie les autres champs (très important)
+  console.log('Formulaire:', this.candidature);
+  console.log('Fichier CV:', this.candidature.cv);
+  console.log('Sujet sélectionné:', this.sujetSelectionne);
+
   const formData = new FormData();
-  formData.append('nom', this.candidature.nom);
-  formData.append('prenom', this.candidature.prenom);
-  formData.append('email', this.candidature.email);
-  formData.append('telephone', this.candidature.telephone);
-  formData.append('domaine', this.candidature.domaine);
-  formData.append('cv', this.candidature.cv);
+  formData.append('nom', this.candidature.nom.trim());
+  formData.append('prenom', this.candidature.prenom.trim());
+  formData.append('email', this.candidature.email.trim());
+  formData.append('telephone', this.candidature.telephone.trim());
+  formData.append('domaine', this.candidature.domaine.trim());
+  formData.append('cv', this.candidature.cv); // ⚠️ ce nom doit être exactement 'cv'
   formData.append('sujetId', this.sujetSelectionne._id);
 
-  // Appel vers le backend (à adapter selon ton API)
-  this.authService.postCandidature(formData).subscribe(
-    (res) => {
+  // ✅ Appel API
+  this.authService.postCandidature(formData).subscribe({
+    next: (res) => {
       alert('Candidature envoyée avec succès !');
       this.fermerModal();
     },
-    (err) => {
-      alert('Erreur lors de l\'envoi de la candidature.');
-      console.error(err);
+    error: (err) => {
+      alert("Erreur lors de l'envoi de la candidature.");
+      console.error('Erreur API:', err); // 🔍 ce message aidera à trouver le problème exact
     }
-  );
+  });
 }
 }

@@ -1,0 +1,131 @@
+<div class="container-fluid min-vh-100" style="background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);">
+  <div class="container py-5">
+    <div class="d-flex justify-content-center">
+      <div class="card p-4 shadow-lg mx-auto" style="width: 90%; max-width: 1000px; background-color: white; border-radius: 15px;">
+        <h1 class="form-title text-center mb-4" style="color: #2c3e50; font-weight: 600;">Inscription</h1>
+
+        <form [formGroup]="profilForm" (ngSubmit)="onSubmit()">
+          <!-- Nom et Prénom -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Nom</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fas fa-user"></i></span>
+                <input type="text" formControlName="nom" class="form-control input-custom">
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Prénom</label>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fas fa-user"></i></span>
+                <input type="text" formControlName="prenom" class="form-control input-custom">
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fas fa-envelope"></i></span>
+              <input type="email" formControlName="email" class="form-control input-custom">
+            </div>
+          </div>
+
+  <label class="form-label fw-semibold">Mot de passe</label>
+  <div class="input-group">
+    <span class="input-group-text bg-white"><i class="fas fa-lock"></i></span>
+    <input
+      type="password"
+      formControlName="password"
+      class="form-control input-custom"
+      placeholder="Entrez votre mot de passe"
+    />
+  </div>
+
+
+<!-- Confirmation du mot de passe -->
+<div class="mb-3">
+  <label class="form-label fw-semibold">Confirmer le mot de passe</label>
+  <div class="input-group">
+    <span class="input-group-text bg-white"><i class="fas fa-lock"></i></span>
+    <input
+      type="password"
+      formControlName="confirmPassword"
+      class="form-control input-custom"
+      placeholder="Confirmez votre mot de passe"
+    />
+  </div>
+</div>
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Téléphone</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fas fa-phone"></i></span>
+              <input type="tel" formControlName="telephone" class="form-control input-custom">
+            </div>
+          </div>
+
+          <!-- Domaine -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Domaine</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
+              <select formControlName="domaine" class="form-select input-custom">
+                <option value="">-- Choisir un domaine --</option>
+                <option *ngFor="let domaine of domainesOptions" [value]="domaine">{{ domaine }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Spécialité -->
+          <div class="mb-3" *ngIf="specialitesOptions.length > 0">
+            <label class="form-label fw-semibold">Spécialité</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fas fa-cogs"></i></span>
+              <select formControlName="specialite" class="form-select input-custom">
+                <option value="">-- Choisir une spécialité --</option>
+                <option *ngFor="let spec of specialitesOptions" [value]="spec">{{ spec }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Image -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Importer une image</label>
+            <div class="text-center">
+              <img
+                [src]="imagePreview || 'assets/placeholder-image.png'"
+                alt="Cliquer pour choisir une image"
+                class="img-thumbnail"
+                style="max-width: 200px; cursor: pointer;"
+                (click)="imageInput.click()" />
+            </div>
+            <input
+              #imageInput
+              type="file"
+              accept="image/*"
+              (change)="onImageSelected($event)"
+              style="display: none" />
+          </div>
+
+          <!-- Bouton submit -->
+          <div class="d-flex justify-content-end">
+                       <button type="submit"
+              class="btn"
+            onclick="onsubmit"
+              style="background-color: #007BFF;
+                     color: white;
+                     font-weight: 600;
+                     border-radius: 8px;
+                     font-size: 1.2rem;
+                     padding: 14px 28px;
+                     min-width: 180px;">
+              Inscrire
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

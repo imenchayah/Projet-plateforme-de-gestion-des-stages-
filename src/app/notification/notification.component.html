@@ -1,0 +1,27 @@
+<app-nav-encadrant></app-nav-encadrant>
+
+<div class="container">
+  <h2 class="title">Sujets proposés par les candidats </h2>
+
+  <div *ngFor="let sujet of sujets" class="card">
+    <h3 class="sujet-titre">{{ sujet.titre }}</h3>
+    <div class="sujet-info">
+      <p><strong>👤 Candidat :</strong> {{ sujet.nomCandidat || 'Inconnu' }}</p>
+      <p><strong>📝 Description :</strong> {{ sujet.description }}</p>
+      <p><strong>🛠️ Technologie :</strong> {{ sujet.technologie }}</p>
+      <p><strong>🏢 Entreprise :</strong> {{ sujet.entreprise }}</p>
+      <p><strong>✉️ Email :</strong> {{ sujet.emailEntreprise }}</p>
+
+      <div *ngIf="sujet.cvPath" class="cv-link">
+        <button class="btn-cv" (click)="ouvrirCv(sujet.cvPath)">
+          📄 Voir le CV
+        </button>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button (click)="validerSujet(sujet)" class="btn btn-success">✅ Valider</button>
+      <button (click)="refuserSujet(sujet)" class="btn btn-danger">❌ Refuser</button>
+    </div>
+  </div>
+</div>

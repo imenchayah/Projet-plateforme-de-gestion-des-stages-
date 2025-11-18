@@ -1,0 +1,86 @@
+<app-nav-encadrant></app-nav-encadrant>
+
+<div class="profile-page">
+  <!-- Sidebar -->
+  <div class="dashboard-sidebar">
+    <div class="profile-photo-container">
+      <div class="profile-photo">
+        <img [src]="getImageUrl(profile.image)" alt="Photo de profil"
+             (error)="profile.image = 'assets/default-profile.png'" />
+      </div>
+      <button class="edit-photo-btn">
+        <i class="fas fa-camera"></i> Modifier la photo
+      </button>
+    </div>
+
+    <div class="dashboard-menu">
+      <button class="menu-item active">
+        <i class="fas fa-user"></i> Mon Profil
+      </button>
+      <button class="menu-item" (click)="goToPostules()">
+        <i class="fas fa-tasks"></i> Projets Postulés
+      </button>
+      <button class="menu-item" (click)="goToNotifications()">
+        <i class="fas fa-lightbulb"></i> Projets Proposés par candidats
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-content">
+    <!-- Info Card -->
+    <div class="profile-info-card">
+      <div class="card-header">
+        <h2><i class="fas fa-id-card"></i> Informations Personnelles</h2>
+        <button class="edit-btn"><i class="fas fa-edit"></i> Modifier</button>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="fas fa-user icon"></i>
+          <label>Nom</label>
+          <p>{{ profile.nom || 'Non renseigné' }}</p>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-user icon"></i>
+          <label>Prénom</label>
+          <p>{{ profile.prenom || 'Non renseigné' }}</p>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-phone icon"></i>
+          <label>Téléphone</label>
+          <p>{{ profile.telephone || 'Non renseigné' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="profile-info-card enhanced-info">
+      <div class="card-header">
+        <h2><i class="fas fa-briefcase"></i> Informations Supplémentaires</h2>
+        <button class="edit-btn"><i class="fas fa-edit"></i> Modifier</button>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon"><i class="fas fa-search"></i></div>
+        <div class="info-text">
+          <label>Domaine</label>
+          <p>{{ profile.domaine || 'Non renseigné' }}</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon"><i class="fas fa-flask"></i></div>
+        <div class="info-text">
+          <label>Spécialité</label>
+          <p>{{ profile.specialite || 'Non renseignée' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template si pas de données -->
+  <ng-template #noData>
+    <p class="no-data-message">Aucune information de profil trouvée.</p>
+  </ng-template>
+</div>

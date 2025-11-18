@@ -1,4 +1,3 @@
-<!-- NAVBAR -->
 <nav class="navbar">
   <!-- Logo à gauche -->
   <div class="navbar-left">
@@ -10,30 +9,29 @@
 
   <!-- Liens de navigation au centre -->
   <ul class="nav-links" role="menubar">
-    <li role="none"><a routerLink="/" routerLinkActive="active" role="menuitem">Accueil</a></li>
+    <li role="none"><a routerLink="/home-condidat" routerLinkActive="active" role="menuitem">Accueil</a></li>
     <li role="none"><a routerLink="/proposer-sujet" routerLinkActive="active" role="menuitem">Proposer un sujet</a></li>
-    <li role="none"><a routerLink="/offres" routerLinkActive="active" role="menuitem">Offres</a></li>
-    <li role="none"><a routerLink="/contact" routerLinkActive="active" role="menuitem">Contact</a></li>
+    <li role="none"><a routerLink="/sujets-proposes" routerLinkActive="active" role="menuitem">Offres</a></li>
+    <li role="none"><a routerLink="/home-condidat" routerLinkActive="active" role="menuitem">Contact</a></li>
   </ul>
 
   <!-- Section utilisateur à droite -->
   <div class="navbar-right">
     <img src="assets/user.jpg" alt="Avatar utilisateur" class="avatar-img" />
-
     <div class="account-dropdown">
-      <button class="account-btn" aria-haspopup="true" aria-expanded="false">
-        Mon compte <span aria-hidden="true">▾</span>
+      <button class="account-btn"
+              onclick="this.nextElementSibling.classList.toggle('show')"
+              aria-haspopup="true"
+              aria-expanded="false">
+        {{ candidateName }} <span aria-hidden="true">▾</span>
       </button>
-      <div class="dropdown-menu" role="menu" aria-label="Menu du compte">
-        <a routerLink="/profil" role="menuitem">
-          <i class="fas fa-user"></i> Profil
-        </a>
-        <a routerLink="/notifications" role="menuitem">
-          <i class="fas fa-bell"></i> Notifications
-        </a>
-        <a routerLink="/logout" role="menuitem">
-          <i class="fas fa-sign-out-alt"></i> Déconnexion
-        </a>
+
+      <div class="dropdown-menu"
+           role="menu"
+           aria-label="Menu du compte">
+        <a routerLink="/profile" role="menuitem"><i class="fas fa-user"></i> Profil</a>
+        <a routerLink="/profile" role="menuitem"><i class="fas fa-bell"></i> Notifications</a>
+        <a routerLink="/home" role="menuitem"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
       </div>
     </div>
   </div>
